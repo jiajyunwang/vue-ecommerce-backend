@@ -14,27 +14,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
+        target: 'http://localhost:8001',
         changeOrigin: true,
       },
       '/sanctum': {
-        target: 'http://localhost:8000',
-        changeOrigin: true,
-      },
-      '/logout': {
-        target: 'http://localhost:8000',
-        changeOrigin: true,
-      },
-      '/user': {
-        target: 'http://localhost:8000',
-        changeOrigin: true,
-      },
-      '/users': {
-        target: 'http://localhost:8000',
-        changeOrigin: true,
-      },
-      '/request-action': {
-        target: 'http://localhost:8000',
+        target: 'http://localhost:8001',
         changeOrigin: true,
       },
     }

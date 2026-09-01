@@ -31,7 +31,7 @@ const activeTab = computed(() => {
   if (path.startsWith('/admin/orders')) {
     return type || 'unhandled'
   }
-  return ''
+  return 'product'
 })
 </script>
 
@@ -43,7 +43,7 @@ const activeTab = computed(() => {
     <div class="row">
       <a href="/admin/product">
         <div :class="activeTab === 'product' ? 'border' : 'col'">
-          <p>商品(<p>{{ counts.activeProducts }}</p>)</p>
+          <p>商品(<span>{{ counts.activeProducts }}</span>)</p>
         </div>
       </a>
       <a href="/admin/product?type=unlisted">
@@ -74,3 +74,62 @@ const activeTab = computed(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.logout {
+	grid-column: 2;
+	grid-row: 1;
+}
+.btn-logout {
+	width: 43px;
+	height: 23px;
+}
+.right {
+	float: right;
+}
+.topbar {
+	background: #ffffff;
+	width: 100%;
+	height: 58px;
+	grid-column: 2;
+	grid-row: 2;
+}
+.topbar p {
+	color: #000;
+	display: inline-block;
+}
+.topbar div {
+	display: flex;
+	justify-content: center;    
+	align-items: center;   
+}
+.row {
+	position: relative;
+	top: 5%;
+    left: 50%;
+	width: 680px;
+	transform: translate(-50%,0%);
+}
+.border {
+	position: relative;
+	display: inline-block;
+	background: #ffffff;
+	width: 100px;
+    height: 40px;
+	padding: 5px;
+	border-width: 4px;
+	border-bottom-style: inset;
+	border-color: #ff4848;
+}
+.col {
+	position: relative;
+	display: inline-block;
+	background: #ffffff;
+	width: 100px;
+    height: 40px;
+	padding: 5px;
+	border-width: 4px;
+	border-bottom-style: inset;
+	border-color: #ffffff;
+}
+</style>

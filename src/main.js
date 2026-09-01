@@ -2,6 +2,9 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
+import './assets/themify-icons.css'
+import './assets/editor.css'
+
 
 
 const app = createApp(App)

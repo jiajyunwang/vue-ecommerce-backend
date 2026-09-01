@@ -20,7 +20,7 @@ onMounted(async () => {
   `
   document.head.appendChild(style)
 
-  const res = await fetch(`/api/admin/order/${route.params.id}`, {
+  const res = await fetch(`/api/admin/order/invoice/${route.params.id}`, {
     headers: { 'Accept': 'application/json' },
   })
   order.value = await res.json()

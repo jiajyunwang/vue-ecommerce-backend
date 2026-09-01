@@ -1,6 +1,8 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
+// import PDF from "pdf-vue3";console.log(PDF)
+
 
 const route = useRoute()
 
@@ -106,7 +108,7 @@ async function goToPage(page) {
 }
 </script>
 
-<template>
+<template><PDF src="/demo.pdf" />
   <div class="card">
     <form class="form-product" @submit.prevent="search">
       <div class="card-header bg-light">
@@ -185,3 +187,177 @@ async function goToPage(page) {
     </form>
   </div>
 </template>
+
+<style scoped>
+.card {
+	background: #ffffff;
+	width: 100%;
+    height: auto;
+	grid-column: 2;
+	grid-row: 3;
+	display: grid;
+	grid-template-columns: 0.8fr 2.5fr 2.5fr 0.8fr;
+	grid-template-rows: 60px auto;
+}
+.card .text-center {
+	text-align: center; 
+}
+.card-header {
+	height: 60px;
+	grid-column: span 4;
+	grid-row: 1;
+	display: grid;
+	grid-template-columns: 0.8fr 2.5fr 2.5fr 0.8fr;
+}
+.card-header .left {
+	display: inline-block;
+	grid-column: 2;
+}
+.card-header .check-all {
+	position: relative;
+	display: inline-block;
+	top: 50%;
+	transform: translate(0%,-50%);
+}
+.card-header .btn-delete {
+	position: relative;
+	display: inline-block;
+	top: 50%;
+	transform: translate(0%,-50%);
+}
+.card-header .right {
+	display: inline-block;
+	grid-column: 3;
+}
+.card-header .right div {
+	position: relative;
+	background: #ff4848;
+	width: 156px;
+    height: 40px;
+	color: #ffffff;
+	border-radius: 5px;
+}
+.card-header .right p {
+	position: absolute;
+	margin: 0px;
+    top: 50%;
+    left: 46%;
+	transform: translate(-50%,-50%);
+}
+.card-header > p {
+	position: relative;
+	font-size: 21px;
+	color: #000000;
+	left: 200px;
+	top: 25px;
+	margin: 0;
+}
+.bg-light {
+	background: #f1f1f1;
+}
+.card-body {
+	padding-top: 30px; 
+	padding-bottom: 20px;
+	grid-column: 2/4;
+	grid-row: 2;
+}
+.card-body .btn-delete {
+	width:40px;
+	height:40px;
+	border-radius: 99em;
+	background: #ff0000;
+	border: none;
+}
+.card-body .product-title {
+	display: flex;
+	max-width: 500px;
+}
+.table {
+	position: relative;
+	left: 50%;
+	transform: translate(-50%,0%);
+	width: 100%;
+	margin-bottom: 1rem;
+	color: #858796;
+}
+.table th,
+.table td {
+	padding: 0.75rem;
+}
+.table thead th {
+	vertical-align: bottom;
+	border-bottom: 2px solid #e3e6f0;
+}
+.table-product th,
+.table-product td {
+	border: 1px solid #e3e6f0;
+	border-bottom: 2px solid #e3e6f0;
+}
+.table-cart th,
+.table-cart td {
+	border-bottom: 2px solid #e3e6f0;
+}
+.table-cart tbody {
+	border-top: 2px solid #e3e6f0;
+}
+.table-cart thead th,
+.table-cart thead td {
+	border-bottom-width: 2px;
+}
+.table-cart .stock {
+	width: 94px;
+}
+.table-cart .stock div {
+	float: left;
+}
+.form-product {
+	grid-column: span 4;
+	grid-row: span 2;
+	display: grid;
+	grid-template-columns: 0.8fr 2.5fr 2.5fr 0.8fr;
+	grid-template-rows: 60px auto;
+}
+.order-search {
+	margin: 15px;
+	grid-column:2/4;
+}
+.popup-content {
+	background-color: #000000a3;
+	color: #ffffff;
+	padding: 5px 10px 5px 10px;
+	position: fixed;
+	top: 50%;  
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1000;
+}
+.nowrap {
+	white-space: nowrap;
+}
+.operation {
+	margin-right: 5px;
+}
+.m-b-m {
+	margin-bottom: 20px;
+}
+.panel {
+	/* display: none; */
+	border-top: 1px solid #a8a8a8;
+	padding-top: 20px;
+}
+.order-detail {
+	display: inline-block;
+	margin: 0 30px 20px 0;
+}
+.text-danger {
+	color: #ff0000;
+}
+.center {
+	display: flex;
+	justify-content: center;    
+	flex-wrap: wrap;
+}
+.m-0 {
+	margin: 0;
+}
+</style>
