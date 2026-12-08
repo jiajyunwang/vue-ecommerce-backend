@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
+import htmlToPdf from '@/components/utils/htmlToPdf'
 
 const route = useRoute()
 const order = ref(null)
@@ -25,6 +26,10 @@ onMounted(async () => {
   })
   order.value = await res.json()
   loading.value = false
+
+  await nextTick()
+
+  htmlToPdf.getPdf('文件标题',"#invoice-wrapper");
 })
 
 onUnmounted(() => {
@@ -49,8 +54,8 @@ function formatDate(dateStr) {
 
 <template>
   <div v-if="loading" style="padding:30px">載入中...</div>
-  <div v-else class="invoice-wrapper">
-    <button class="invoice-print-btn" @click="print()">列印</button>
+  <div v-else class="invoice-wrapper" id="invoice-wrapper">
+
 
     <div class="container-fluid">
       <h1 class="mt-5">Invoice</h1>
@@ -160,3 +165,4 @@ function formatDate(dateStr) {
   font-size: 1rem;
 }
 </style>
+
