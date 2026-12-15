@@ -1,7 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
-// import PDF from "pdf-vue3";console.log(PDF)
 
 
 const route = useRoute()
@@ -17,6 +16,11 @@ const expanded = ref({})
 const type = computed(() => {
   const t = route.query.type
   return ['unhandled', 'shipping', 'completed', 'cancel'].includes(t) ? t : 'unhandled'
+})
+
+const status = computed(() => {
+  const s = orders.value[0]?.status || route.query.type
+  return ['unhandled', 'shipping', 'completed', 'cancel'].includes(s) ? s : 'unhandled'
 })
 
 const statusMap = {
@@ -145,7 +149,7 @@ async function goToPage(page) {
                 </td>
                 <td class="text-center">
                   <a class="operation nowrap" href="#" @click.prevent="downloadInvoice(order.id)">下載</a>
-                  <template v-if="type === 'unhandled'">
+                  <template v-if="status === 'unhandled'">
                     <a class="operation nowrap" href="#" @click.prevent="toShipping(order.id)">出貨</a>
                     <a class="operation nowrap" href="#" @click.prevent="toCancel(order.id)">取消</a>
                   </template>
